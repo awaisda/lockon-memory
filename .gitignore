@@ -1,0 +1,31 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# private / heavy data
+data/
+models/
+*.db
+*.sqlite
+*.sqlite3
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.mp4
+*.avi
+*.mov
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.onnx
+
+# figures for docs are allowed
+!docs/**/*.png
+
+# regenerated from seeds (hash-checked in tests/test_eval.py)
+episodes/
