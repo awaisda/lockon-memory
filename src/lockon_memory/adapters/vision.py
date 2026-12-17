@@ -14,6 +14,7 @@ MIN_AREA, MAX_AREA = 0.005, 0.4  # of the frame
 SCENE_CHANGED = 0.5  # more foreground than this: light or camera changed, skip the frame
 MATCH = 0.6  # colour agreement needed to call it the same thing
 MIN_SIZE = 0.3  # smaller/larger area ratio: turning a thing or moving it away changes size
+JOINED = 1.3  # this much bigger and reaching the frame edge: an arm is holding it
 MARGIN = 0.1  # closer rivals than this make the identity unclear
 CLEAR = 0.25  # lead in outline + texture that settles it between two of one colour
 LOCK_FRAMES, REJOIN_FRAMES = 3, 2  # still frames before a new / a returning thing counts
@@ -29,6 +30,7 @@ class Thing:
     histogram: np.ndarray
     outline: np.ndarray  # aspect, extent, solidity, circularity
     points: np.ndarray | None  # ORB descriptors
+    at_edge: bool = False  # touches the frame border, where arms come from
 
 
 def foreground(frame, background):
@@ -89,6 +91,7 @@ def things_in(frame, mask):
         grey = cv2.cvtColor(frame[y:y + h, x:x + w], cv2.COLOR_BGR2GRAY)
         found.append(Thing(
             box=(x, y, w, h), area=area,
+            at_edge=x <= 1 or y <= 1 or x + w >= width - 1 or y + h >= height - 1,
             color=color_name(hsv[inside > 0]),
             shape=shape_name(contour, aspect, circularity),
             histogram=cv2.normalize(histogram, None).flatten(),
@@ -105,13 +108,18 @@ def cues(a, b):
     return color, outline, min(a.area, b.area) / max(a.area, b.area)
 
 
+def joined(seen, known):
+    """Thing plus the arm holding it. Learning that as the thing's look loses the thing."""
+    return seen.at_edge and seen.area > JOINED * known.area
+
+
 def similarity(a, b):
     """Colour leads: a real thing shows a different outline from every side and distance.
 
     Limit: two different things of one colour and comparable size look alike here.
     """
     color, _, size = cues(a, b)
-    if size < MIN_SIZE:
+    if size < MIN_SIZE or joined(a, b):
         return 0.0
     if a.color == b.color and a.color not in ("white", "gray", "black") and color >= 0.3:
         return max(color, MATCH)  # same colour name under another light
@@ -122,7 +130,7 @@ def same_spot(a, b):
     """At the same place the position already speaks for it, and a reflection can
     spoil the outline, so only colour and size have to agree."""
     color, _, size = cues(a, b)
-    return min(color, size) >= 0.4
+    return min(color, size) >= 0.4 and not joined(a, b)
 
 
 def why(a, b):
@@ -191,7 +199,7 @@ class VisionAdapter:
                 else:
                     self.waiting.append((thing, still))
                     pending.add(scores[0][1])
-            elif still >= LOCK_FRAMES and not self._at_border(thing, mask.shape):
+            elif still >= LOCK_FRAMES and not thing.at_edge:
                 new = f"obj{len(self.known) + 1}"
                 self.notes += [f"nayi {new}; {name} jaisi nahi: {why(thing, last)}"
                                for name, last in self.known.items() if name not in matched]
@@ -242,11 +250,6 @@ class VisionAdapter:
         if len(ranked) > 1 and ranked[0][0] - ranked[1][0] < CLEAR:
             return min(0.45, scores[0][0] / 2)  # below the memory's min_confidence
         return scores[0][0]
-
-    @staticmethod
-    def _at_border(thing, size):
-        x, y, w, h = thing.box
-        return x <= 1 or y <= 1 or x + w >= size[1] - 1 or y + h >= size[0] - 1
 
     def _reference(self, frame, t, name, box, points):
         x, y, w, h = box

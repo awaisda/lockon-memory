@@ -1,5 +1,7 @@
 """Vision adapter on rendered scenes, where the right answer is known."""
 
+import random
+from types import SimpleNamespace
 import cv2
 import numpy as np
 import pytest
@@ -158,9 +160,11 @@ def test_memory_events_from_pictures():
     memory.close()
 
 
-def test_recorded_clip_becomes_an_episode_and_a_report(tmp_path):
+def test_recorded_clip_becomes_an_episode_and_a_report(tmp_path, monkeypatch):
     """Runs the real recorder with a rendered camera and a fake clock."""
     now = [0.0]
+    fixed = SimpleNamespace(sample=lambda places, k: ["left", "right", "center"])
+    monkeypatch.setattr(clips, "plan", lambda scenario, real=clips.plan: real(scenario, fixed))
 
     def read():
         now[0] += 1 / clips.FPS
@@ -322,3 +326,53 @@ def test_shape_decides_between_two_things_of_one_colour():
     back = run.show(("triangle", 320, RED))
     present = [o for o in back if o["attribute"] == "presence" and o["value"] == "present"]
     assert present and all(o["entity"] == "obj2" and o["confidence"] >= 0.5 for o in present)
+
+
+@pytest.mark.parametrize("shift, stops", [(30, True), (2, False)])
+def test_recording_stops_when_the_camera_moves(tmp_path, shift, stops):
+    now = [0.0]
+
+    def read():
+        now[0] += 1 / clips.FPS
+        frame = scene(("square", 120, RED)) if now[0] > 5 else scene()
+        return True, np.roll(frame, shift, axis=0) if now[0] > 10 else frame
+
+    record = lambda: clips.record(read, tmp_path, "stays", ["red", "blue"], clock=lambda: now[0])
+    if stops:
+        with pytest.raises(RuntimeError, match="hil"):
+            record()
+        assert list(tmp_path.iterdir()) == []
+    else:
+        assert record().is_file()
+
+
+def test_a_hand_joined_to_a_thing_does_not_become_its_look():
+    run = Run()
+    place(run, (200, 60, 200, RED))
+    for reach in (330, 640):  # an arm from the right edge grows the blob; it matches by colour
+        for _ in range(5):
+            frame = TABLE.copy()
+            cv2.rectangle(frame, (170, 140), (230, 340), RED, -1)
+            cv2.rectangle(frame, (230, 180), (reach, 300 if reach < 640 else 290), RED, -1)
+            run.adapter.step(frame, run.t)
+            run.t += 0.5
+    place(run)
+    back = place(run, (450, 60, 200, RED))
+    assert {o["entity"] for o in back} == {"obj1"}
+
+
+def test_recorded_positions_vary_and_answers_follow_them():
+    seen = set()
+    for seed in range(12):
+        steps = clips.plan("returned", random.Random(seed))
+        left, right, last = [s[3] for s in steps if s[2] and s[3]]
+        assert len({left, right, last}) == 3  # two free spots at the start, a third to return to
+        meta = {"colors": {"obj1": "red", "obj2": "blue"},
+                "steps": [[t, who, place] for t, _, who, place in steps if who]}
+        _, questions = clips.questions_for(meta)
+        assert {"type": "order", "ask": {"entity": "obj1"}, "answer": [left, last]} in questions
+        for t, text, who, place in steps:
+            if place:
+                assert place.upper() in text  # the person is told what will be scored
+        seen.add(left)
+    assert seen == {"left", "center", "right"}

@@ -50,7 +50,7 @@ def preview(camera):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("scenario", choices=clips.PLANS)
+    parser.add_argument("scenario", choices=clips.SCENARIOS)
     parser.add_argument("--colors", nargs=2, required=True, choices=COLORS,
                         metavar=("A", "B"), help=f"colour of A and of B: {', '.join(COLORS)}")
     parser.add_argument("--tag", default="", help="condition, e.g. dim or angle")

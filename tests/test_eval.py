@@ -133,3 +133,25 @@ def test_splits_are_frozen(split, digest):
     """Episode files are not in git; a generator change must not silently move the test set."""
     text = json.dumps(episodes.make_split(split))
     assert hashlib.sha256(text.encode()).hexdigest()[:16] == digest
+
+
+def test_raw_history_control_keeps_everything_and_has_no_memory_module():
+    e = episode()
+    noisy = dict(entity="ghost", attribute="presence", value="present", t=29.0,
+                 source="vision", confidence=0.9, evidence="x")
+    e = {**e, "observations": e["observations"] + [noisy], "questions": [
+        {"type": "count", "ask": {}, "answer": 0},
+        {"type": "location", "ask": {"entity": "ghost"}, "answer": None}]}
+    reader = run.RawHistory(e["observations"])
+    assert "ghost" in reader.find()  # one sighting is enough: nothing is checked
+    assert run.run_episode(e, "raw_history").facts == 0
+
+
+def test_blind_probe_guesses_from_other_episodes_only():
+    def clip(name, answer):
+        return {"id": name, "questions": [{"type": "count", "ask": {"color": "red"},
+                                           "answer": answer}]}
+
+    assert run.blind_probe([clip("a", 1), clip("b", 1), clip("c", 1)]) == (3, 3)
+    assert run.blind_probe([clip("a", 1), clip("b", 2)]) == (0, 2)
+    assert run.blind_probe([clip("a", 1)]) == (0, 1)
