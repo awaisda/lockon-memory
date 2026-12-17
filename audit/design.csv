@@ -1,0 +1,80 @@
+method,Family,Stored,Where it sits,Read,Updated
+AgentMem (2AM),M2,"symbolic, raw",agent-side history; only commands/hints reach action model,planner,"every step, consolidation"
+ActMem,M1,"raw, compressed",subtask hidden states inside VLM and action expert,"whole history, attention",every step
+ActMem-VLA,M1,"compressed, raw",Mamba memory plus action expert added to frozen VLA,"recurrence, attention",recurrent
+AGM,M2,symbolic,external subgoal list + progress pointer conditioning a frozen VLA,prompt,event
+AURA,M1,compressed,fast-weight module around frozen backbone,recurrence,"event, recurrent"
+Chronos,M1,compressed,SSM latent state is the policy's own state,recurrence,recurrent
+D2-VLA,M1,compressed,KV cache and adapter inside pretrained VLA,"retrieval, attention",every step
+Divide-and-Remember,M1,compressed,"learned token selector inside VLA, memory via adaptive LayerNorm","retrieval, attention","every step, consolidation"
+BATON,M2,symbolic,LLM agent memory orchestrating frozen VLA,"planner, retrieval","event, written once"
+Dual-Stream Memory,M1,"compressed, raw",added recurrent stream and retriever inside action pathway,"recurrence, retrieval, attention","recurrent, every step"
+ECHO,M1,compressed,"hyperbolic memory tree, residual into action pathway","retrieval, attention","event, consolidation"
+EchoVLA,M1,"structured, compressed",scene voxel map and episodic token buffer cross-attended by diffusion policy,"retrieval, attention","every step, consolidation"
+ECoMEM,M1,"symbolic, structured",external fixed Writer; learned Reader tokens in VLA prefix,attention,"event, consolidation"
+EventVLA,M1,raw,keyframe head in VLA plus external image buffer fed as multi-frame input,whole history,"event, every step"
+EvoMem-VLA,M1,"raw, compressed, symbolic",delta tokens and keyframes into shared VLM backbone,whole history,"every step, event"
+EvoVLA,M1,compressed,latent memory store with context tokens and gate inside OpenVLA-OFT,"retrieval, attention",consolidation
+FM-VLA,M1,"compressed, raw",memory tokens appended into flow-matching action expert,attention,every step
+Gamma,M2,symbolic,external two-agent text bank; unchanged policy receives subgoal text,planner,event
+OptimusVLA,M1,"raw, compressed",retrieved prior and Mamba module inside flow policy,"retrieval, recurrence","written once, recurrent"
+Goal2Skill,M2,"symbolic, raw",high-level VLM task memory and verifier sends sub-tasks to low-level VLA,"planner, prompt","event, consolidation"
+HAMLET,M1,compressed,memory module over moment tokens in policy,attention,every step
+HELM,M2,"symbolic, raw",harness around frozen VLA; text appended to language input,"retrieval, prompt","event, every step, consolidation"
+HeLM,M2,symbolic,high-level VLM language memory commands low-level VLA,"prompt, planner","event, consolidation"
+HiMe,M2,"symbolic, raw",Planner/Sentry vector-database memory outside VLA; reaches executor as language subgoal,"retrieval, planner","event, consolidation"
+HiMEM,M1,"compressed, symbolic",hierarchical memory residual injected into action generation,retrieval,"written once, consolidation"
+KEMO,M1,raw,keyframe cross-attention fusion added in visual encoding,attention,event
+KeyMemVLA,M1,"raw, symbolic",keyframes and subtask text as policy VLM context,whole history,"event, every step, consolidation"
+LoopVLA,M1,"compressed, raw",event latents and history cross-attended in pi0.5 action expert,attention,"event, every step"
+M2AdaptVLA,M1,"compressed, raw",TTT fast weights and force bank inside policy,"whole history, attention","every step, recurrent"
+MAP-VLA,M2,"compressed, raw",external prompt library; soft prompts into frozen VLA,retrieval,written once
+MEM,M1,"raw, symbolic",video encoder inside policy plus language memory,"attention, prompt","every step, consolidation"
+Mem4Act,M1,compressed,fixed-size latent memory modulating action expert layers,attention,every step
+WholeBodyMem,M1,"compressed, structured, raw",memory frames read by action expert,"retrieval, attention",event
+IMPRINT,M1,compressed,added recurrent memory encoder and action-expert adapter,"recurrence, attention",recurrent
+MemoryVLA,M1,compressed,perceptual-cognitive memory bank module in VLA,attention,"every step, consolidation"
+MemoryVLA++,M1,compressed,perceptual-cognitive memory bank fused with current tokens in policy,"retrieval, attention","every step, consolidation"
+MIRTH,M1,compressed,memory prefix prepended inside VLA,"attention, recurrence","every step, recurrent"
+MomentMem,M2,raw,separate VLM memorizer selects keyframes given as executor image inputs,whole history,event
+MXI-MemICL,M1,compressed,memory bank tokens prepended and cross-attended in policy,"retrieval, attention","every step, consolidation"
+NativeMEM,M1,compressed,one-token-per-frame memory tokens appended to VLA input; VLA finetuned,whole history,every step
+OCC4M,M2,"structured, symbolic",external object-centric 4D memory; history-free low-level policy,planner,"every step, event"
+OnEvoMemory,M1,compressed,gated cross-attention module on frozen base VLA,"retrieval, attention","every step, event"
+PhysPPF,M1,compressed,gated residual cross-attention branches in policy,"attention, recurrence","every step, consolidation, recurrent"
+PAL,M2,"symbolic, raw",high-level VLM event/subtask lists and frame buffer; VLA gets selected subtask text,planner,"event, every step"
+PonderPounce,M1,"raw, symbolic, compressed",append-only context plus projected cognition prefix,whole history,every step
+PREM,M1,compressed,added recurrent visual memory module in policy,recurrence,recurrent
+ProactiveVLA,M2,symbolic,global memory injected into external agent context,"prompt, planner","written once, consolidation"
+ProRet-VLA,M1,compressed,latent memory buffer retrieved and gate-fused inside policy,attention,"every step, consolidation"
+ReMem-VLA,M1,compressed,recurrent memory queries fused via connector; frozen VLM,"attention, recurrence","every step, event, recurrent"
+"Embodied-SlotSSM, LIBERO-Mem",M1,structured,slot state-space memory inside VLA,"recurrence, attention",recurrent
+RMR-VLA,M1,"symbolic, compressed",recurrent reasoning trace written by VLA's own VLM,"prompt, recurrence",recurrent
+RoboHarness (harness),M2,"symbolic, raw, structured",external success/failure bank and VLM orchestrator editing inputs of frozen VLA,"retrieval, planner","event, consolidation"
+RoboHarness (orchestration),M2,"raw, symbolic",agent harness with episodic trajectory banks and execution log; native policies,"retrieval, planner","event, written once"
+SimpleMemVLA,M1,raw,native backbone video context; no added module,whole history,every step
+SkillMemo,M1,compressed,skill key-value bank fused into policy gating,retrieval,"written once, consolidation"
+HyMeS,M2,symbolic,code-held symbolic state steering frozen VLA denoising by reward gradient,planner,event
+StateMem,M1,compressed,single residual memory token in VLM prefix,attention,"every step, recurrent"
+STVLA,M1,"compressed, structured",memory bank with cross-attention added inside VLA,attention,every step
+TempoFit,M1,compressed,layer-wise prefix K/V cache in frozen backbone,"retrieval, attention",every step
+TFP,M1,compressed,LTC recurrent belief modulating action decoder via AdaLN,recurrence,recurrent
+Note-to-Self,M2,symbolic,language scratchpad fed back as prompt to finetuned VLA,prompt,event
+UniMem,M1,"symbolic, raw",event head and temporal attention inside single VLA,"whole history, prompt, attention",event
+CogMemory,M1,compressed,latent slot memory module fused by cross-attention,attention,"recurrent, consolidation"
+RePlanMem-VLA,M1,raw,event-gated keyframe FIFO added to finetuned policy visual context,whole history,event
+Ledger,M2,"structured, symbolic, raw",external object ledger/planner plus in-policy frame-sampling modulation,"planner, attention","every step, event"
+muVLA,M1,compressed,memory tokens carried in backbone self-attention,recurrence,recurrent
+RB-VLA,M1,compressed,recurrent belief estimator (GRU) between encoder and diffusion head,recurrence,"every step, recurrent"
+AR-VLA,M1,raw,key-value cache inside autoregressive action expert,attention,every step
+SOMA,M1,"compressed, structured","object-instance memory bank cross-attended with VLM tokens, feeding DiT blocks","retrieval, attention","every step, consolidation"
+ChainVLA,M1,"compressed, raw","working state, event memory and motion tail conditioning a flow decoder","recurrence, retrieval, attention","every step, event, recurrent"
+SmoLSTM,M1,compressed,mLSTM control layer between frozen VLM features and flow head,recurrence,"every step, recurrent"
+S2-VLA,M1,compressed,GRU belief state gating attention in the action head,recurrence,"every step, recurrent"
+SERA,M2,symbolic,external harness holding task context; frozen VLA receives commands,planner,every step
+KC-VLA,M1,raw,keyframe selector and buffer feeding frames into fine-tuned VLA input,whole history,event
+LaMem-VLA,M1,compressed,visual and action-token vaults woven into VLA backbone sequence,"retrieval, attention","every step, consolidation"
+MemBodied,M1,compressed,layer-wise associative matrices and first-frame anchor in action expert,"recurrence, attention","recurrent, written once"
+Harness VLA,M2,symbolic,agent-side task traces and global rules around frozen VLA,"planner, retrieval","event, consolidation"
+MindExplore,M2,"raw, symbolic",feedback loop between VLM reasoning layer and acting experts,planner,"every step, event"
+τ0-VLA,M2,symbolic,execution memory of a high-level VLM that sends sub-tasks to a low-level VLA,"planner, prompt",every step

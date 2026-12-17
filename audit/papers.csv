@@ -1,0 +1,93 @@
+Ref,Name,arXiv id,Type,Contribution
+[12],TempoFit,2603.07647,M1,"Training-free layer-wise temporal KV memory retrofit for frozen VLAs, using official checkpoints."
+[13],AURA,2606.02775,M1,Write-gated fast-weight memory with a constant-size state on a frozen backbone; lists its own limitations in a claims ledger.
+[22],MemoryVLA,2508.19236,M1,"Perceptual-cognitive memory bank with retrieval, fusion and consolidation; the most compared memory method."
+[23],KeyMemVLA,2611.32081,M1,Subtask-guided key memory with learned write positions; introduces KMBench.
+[24],EventVLA,2606.20092,M1,Sparse keyframe evidence memory with foresight-driven writes; introduces RoboTwin-MeM.
+[25],KEMO,2606.23589,M1,"Event-driven keyframe memory with a task-agnostic keyframe detector; six real tasks with 12 trials each, 51.4% against 27.8% for pi0.5 and 1.4% for MemoryVLA."
+[26],MomentMem,2611.26745,M2,Visual moment memory with its own benchmark (VMBench); failure analysis shows pi0.5 revisiting the same cup.
+[27],HAMLET,2510.00695,M1,Moment tokens plus a light memory module that turns a pretrained VLA into a history-aware policy; reports a multi-frame baseline.
+[28],NativeMEM,2607.06678,M1,Native memory compression: one token per past frame from the VLA's own vision encoder.
+[29],IMPRINT,2610.14406,M1,"Policy-agnostic multi-stream latent memory (IMPRINT) with capacity, encoder and recipe ablations."
+[30],CogMemory,2610.34251,M1,Variational latent memory slots with plug-in retrieval; reports best validation checkpoint.
+[31],StateMem,2609.22684,M1,Single-token residual memory with adaptive prefix reuse; reports compute savings.
+[32],HeLM,2611.02660,M2,Hierarchical explicit language memory with event-triggered updates; adds an inter-episode persistence axis.
+[33],Note-to-Self,2602.21013,M2,Language scratchpad as memory; introduces ClevrSkills-Mem.
+[34],Ledger,2609.34554,M2,Object ledger and a rule for where memory belongs; separates reported from re-run RoboMME numbers.
+[35],OCC4M,2609.28798,M2,Object-centric 4D memory and a record-and-replay evaluation that separates memory decisions from execution.
+[36],ActMem-VLA,2609.37307,M1,Executed-action memory with a dual-expert handover; crossed training and evaluation seeds but no reported spread.
+[37],HyMeS,2608.09410,M2,"Skills in weights, memory strategy in code learned by a coding agent that steers a Markovian VLA."
+[38],SkillMemo,2608.05970,M1,"Skill memory that decomposes demonstrations into latent skills; used with DP, UniACT and UniVLA."
+[39],HiMEM,2611.09355,M1,"Hippocampus-inspired consolidation of episodic memory into semantic rules; matched pairs share checkpoints, initial states and seeds."
+[40],UniMem,2608.22869,M1,Unifies visual and textual memory with control in one backbone; simulation average 93.4% against 29.6% to 72.6% for four pi0.5-based baselines.
+[41],FM-VLA,2607.18231,M1,Force-based temporal memory for contact-rich tasks; 18 trials per task.
+[42],M2AdaptVLA,2611.34560,M1,Visual memory with fast weights plus force (wrench) memory and test-time adaptation.
+[43],HELM,2604.18791,M2,"Harness with episodic keyframe memory, learned verifier and rollback; failure taxonomy with annotator agreement."
+[44],RoboHarness (harness),2603.24060,M2,A memory-augmented harness for frozen VLAs under perturbations; introduces LIBERO-RoboHarness.
+[45],RoboHarness (orchestration),2607.18060,M2,Orchestrates heterogeneous policies as agentic skills with a Memory Bridge for policy chaining.
+[46],BATON,2608.16889,M2,A coding agent that carries long-horizon manipulation over a frozen VLA by test-time exploration.
+[47],AgentMem (2AM),2609.11308,M2,Agent-side memory with a stateless action model; notes that high completion alone does not show memory is solved.
+[48],AGM,2608.29537,M2,Achievement-grounded progress memory for frozen VLAs; shows attempt-based progress memory can hurt.
+[49],Gamma,2610.12793,M2,"Grounded multi-agent memory; RoboMME 66.0, 78.5% of a privileged oracle at 84.1."
+[50],PAL,2610.29329,M2,Hierarchical memory with streaming reasoning that turns observations into events and subtasks.
+[51],ReMem-VLA,2603.12942,M1,Frame-level and chunk-level recurrent memory queries with past-observation prediction.
+[52],MAP-VLA,2511.09516,M2,Demonstration-derived memory prompts retrieved at run time; three seeds with standard deviations on LIBERO-Long.
+[53],ECHO,2605.10993,M1,Continuous hierarchical memory with hyperbolic organization; includes a controlled comparison against vanilla pi0 on one pipeline.
+[54],muVLA,2606.12497,M1,A controlled study of recurrence: learnable memory tokens trained with truncated backpropagation on OpenVLA-OFT.
+[55],TFP,2607.08283,M1,Continuous-time latent belief injected into flow-matching actions on pi0.5; real object-swap success 15/20 against 3/20.
+[56],SimpleMemVLA,2609.05533,M1,Uses the backbone native video context as memory; re-implements competing memories on one backbone.
+[57],ActMem,2611.25461,M1,Memory reasoning: latent chain of thought over history with separate perception attention.
+[58],PonderPounce,2608.24115,M1,Reuses an MLLM native causal context as episode memory (System 2 plus System 1); RoboMME 60.83% against 44.51% for FrameSamp+Modul.
+[59],RMR-VLA,2611.30145,M1,"Recurrent memory reasoning: evidence, event, state, subgoal chain trained with GRPO."
+[60],Divide-and-Remember,2610.00982,M1,Recursive top-K memory selection derived from a mutual-information objective; all memories trained under one budget.
+[61],LoopVLA,2606.17463,M1,Cross-subtask event memory: a Weaver summarizes each completed subtask and conditions the next one.
+[62],RePlanMem-VLA,2610.22556,M1,Keyframes detected from disagreement between overlapping action chunks across replans.
+[63],EvoMem-VLA,2610.05418,M1,State-evolution memory that keeps observed changes between states; RMBench 80.7% against a previous best of 67.8%.
+[64],D2-VLA,2609.34792,M1,Dual memory with different history and update rates for the VLM and the action expert.
+[65],OptimusVLA,2602.20200,M1,Dual memory (global prior and local consistency) on pi0.5; LIBERO 98.6%.
+[66],MEM,2603.03596,M1,"Multi-scale memory for a pi0.6 policy: short-term video memory plus long-term language memory, aimed at multi-stage real tasks."
+[67],EchoVLA,2511.18112,M1,Declarative memory (scene memory plus episodic memory) for mobile manipulation.
+[68],"Embodied-SlotSSM, LIBERO-Mem",2511.11478,M1,Introduces LIBERO-Mem and a slot-based state-space memory (Embodied-SlotSSM).
+[69],MIRTH,2606.31167,M1,"Latent reasoning tokens with temporal hubs for history, trained with a mutual-information objective."
+[70],PhysPPF,2611.28551,M1,Unified spatiotemporal modeling in a compact physical token space.
+[71],STVLA,2611.16589,M1,Temporal memory built from features of a visual geometry foundation model.
+[72],WholeBodyMem,2610.31166,M1,"Object-guided perceptual memory for whole-body humanoid VLAs, with a new memory-dependent humanoid benchmark (HuMeGo)."
+[73],ECoMEM,2610.00801,M1,Explicit concept memory: a reusable library of grounded concepts kept apart from the policy that acts on them.
+[74],OnEvoMemory,2608.08749,M1,"Value-guided memory with short-term, elite and transition banks and online evolution; LIBERO-Long and two RMBench tasks."
+[75],PREM,2611.00634,M1,Prediction-regulated memory; raises pi0.5 on LIBERO from 96.9% to 98.7%.
+[76],EvoVLA,2511.16166,M1,Self-supervised RL with stage-aware rewards and curiosity to reduce stage hallucination; introduces Discoverse-L.
+[77],ProactiveVLA,2610.06999,M2,Task-guided proactive exploration that consolidates memory under a fixed interaction budget; simulation only.
+[78],MemoryVLA++,2606.09827,M1,Extends MemoryVLA with a world model that imagines future states.
+[79],HiMe,2607.03449,M2,"Hierarchical memory (executor, sentry, planner) for long-horizon real-robot tasks; no standard simulation benchmark."
+[80],MXI-MemICL,2611.32564,M1,"Memory-guided in-context learning from demonstrations and interaction trajectories, with intention-guided retrieval."
+[81],RB-VLA,2602.20659,M1,"Maintains a fixed-size, action-conditioned recursive belief state, trained with world-model objectives, that conditions a diffusion policy with a once-queried VLM intent."
+[82],SmoLSTM,2609.22854,M1,Couples a frozen SmolVLM backbone to a matrix-memory LSTM whose state persists over the whole episode and conditions a rectified-flow action head.
+[83],S2-VLA,2606.27872,M1,"Uses a GRU belief state over recent actions and proprioception to gate visual, intent and action attention branches in the action head."
+[84],MemBodied,2609.28256,M1,A fixed-size recurrent associative state plus an initial-scene anchor conditions the VLA action expert without retaining past observations.
+[85],AR-VLA,2603.10126,M1,Replaces chunk-based action heads with an autoregressive action expert keeping a rolling key-value cache of state and action history alongside a refreshable vision-language prefix.
+[86],SOMA,2605.22283,M1,"Builds an object-level spatial-semantic memory from head-camera scans, refines it during manipulation, and retrieves it by cross-attention to support out-of-view manipulation."
+[87],ChainVLA,2608.02326,M1,"Chains policy queries through a recurrent working state, sparse event memory and the unexecuted action suffix of the preceding prediction."
+[88],KC-VLA,2603.01465,M1,A learned keyframe selector retains sparse semantic history frames that are interleaved with the current observation as input to a fine-tuned VLA.
+[89],LaMem-VLA,2607.07608,M1,Visual and semantic memory vaults are queried and condensed into latent tokens interleaved with current inputs inside the VLA backbone.
+[90],SERA,2610.29560,M2,"An editable, self-evolving harness around a VLM planner maintains textual task context and commands a fixed VLA executor on history-dependent manipulation."
+[91],Harness VLA,2607.08448,M2,"An agent harness composing a frozen VLA with analytic primitives, guided by task-specific execution traces and a global memory of success rules and failure models."
+[92],MindExplore,no id,M2,"A hierarchical system with a VLM reasoning layer, mixture of diffusion policy experts, and a feedback memory mechanism for long-horizon mobile manipulation on sand."
+[93],τ0-VLA,2608.16885,M2,"A high-level VLM keeps a correctable textual execution memory and sends sub-tasks to a low-level VLA, with world-model-guided test-time search."
+[94],MemoryWAM,2606.20562,bench,World-action model with persistent memory; RMBench 83.0 against 10.4 for pi0.5.
+[95],RM-WAM,2610.15305,bench,"World-action model with utility-aware memory and counterfactual memory training; related work, not a VLA."
+[96],RoboMME,2603.04639,bench,Benchmark of 16 tasks in four suites with 14 memory-VLA variants; finds memory value is task dependent.
+[97],RMBench,2603.01229,bench,Nine memory tasks with a task memory complexity measure; finds subtask termination is a main bottleneck.
+[98],MIKASA-Robo-VLA,2610.00604,bench,90 tasks across 10 memory types; reports a shortcut on six task ids.
+[99],MEMOBench,no id,bench,"30 tasks with process-level storage, update and compression rates."
+[100],RoboMemArena,2605.10921,bench,Long-horizon memory benchmark with annotations and a dual-system baseline; pi0.5 scores 21.5 TSR.
+[101],RoboCasa-Mem,2611.06475,bench,Nine mobile-manipulation memory tasks and behavior-conditioned evaluation.
+[102],GiT,2610.04255,bench,Dataset and benchmark linking pre-episode interaction history to bimanual manipulation.
+[103],VQ-Memory,2603.09513,bench,Benchmark of articulated long-horizon tasks (RuleSafe) with a VQ-Memory plug-in.
+[104],LIBERO,2306.03310,bench,Lifelong-learning manipulation suite; near ceiling for memory methods.
+[105],SimplerEnv,2405.05941,bench,Real-to-sim evaluation of robot policies (SimplerEnv).
+[109],Dual-Stream Memory,2610.13262,M1,Dual-stream memory: a recurrent temporal token plus task-conditioned frame retrieval.
+[110],Mem4Act,2610.22323,M1,"Fixed-size latent memory with multi-granularity temporal attention; RoboMME 49.88%, plus a manual failure analysis of real rollouts."
+[111],Goal2Skill,2604.13942,M2,"Planner and executor with adaptive planning, proactive task memory and a verifier."
+[113],ProRet-VLA,no id,M1,Connects prospective prediction with retrospective memory through predictive consistency.
+[115],Chronos,2606.30318,M1,"Full-history state-token modeling with a physics-inspired action generator; labels results as ours, reproduced or reported."
+[116],Is Your Robot's Memory Just a Clock?,2611.14488,bench,Shows time-indexed memory can be fooled by null events; proposes probes.

@@ -1,0 +1,71 @@
+paper,benchmark,method_pct,baseline,n,gain,smaller_n,above_mdd,above_zero
+MemoryVLA++,CALVIN,76.1,59.9 (pi0),1000 / 1000,16.2,1000,True,True
+ProRet-VLA,CALVIN,79.9,"78.1 (DreamVLA, copied)",1000 / 1000,1.8,1000,False,False
+OptimusVLA,LIBERO,98.6,"97.1 (OpenVLA-OFT, copied)",2000 / 2000,1.5,2000,True,True
+STVLA,LIBERO,97.8,96.6 (pi0.5),6500 / 6500,1.2,6500,True,True
+SkillMemo,LIBERO,98,96.8 (pi0.5),2000 / 2000,1.2,2000,True,True
+SmoLSTM,LIBERO,79.6,"87.3 (SmolVLA 0.45B, copied)",2000 / 400,-7.7,400,False,False
+AURA,LIBERO-Long,23.3,23.3 (base OpenVLA-OFT (no memory writes)),60 / 60,0.0,60,False,False
+HELM,LIBERO-Long,81.5,69.3 (OpenVLA+LoRA (50K)),1500 / 1500,12.2,1500,True,True
+MAP-VLA,LIBERO-Long,83.4,76.4 (pi0),1500 / 1500,7.0,1500,True,True
+TempoFit,LIBERO-Long,96.6,"94 (OpenVLA-OFT, copied)",500 / 500,2.6,500,False,False
+ActMem-VLA,LIBERO-Mem,80.8,65.2 (pi0.5),1800 / 1800,15.6,1800,True,True
+Embodied-SlotSSM,LIBERO-Mem,14.8,5 (pi0 (h=1)),200 / 200,9.8,200,True,True
+HeLM,LIBERO-Mem,58.5,36.5 (pi0.5),200 / 200,22.0,200,True,True
+STVLA,LIBERO-Mem,41,38 (pi0.5),200 / 200,3.0,200,False,False
+ActMem,MIKASA-Robo,73.8,"29.4 (pi0, copied)",500 / 500,44.4,500,True,True
+MemoryVLA++,MIKASA-Robo,44.4,29.4 (pi0 single-frame),500 / 500,15.0,500,True,True
+STVLA,MIKASA-Robo,45.2,32.4 (pi0.5),500 / 500,12.8,500,True,True
+muVLA,MIKASA-Robo,84,48 (OpenVLA-OFT (episodic)),500 / 500,36.0,500,True,True
+Chronos,RMBench,73.6,"11.2 (pi0.5, copied)",700 / 700,62.4,700,True,True
+IMPRINT,RMBench,72.8,25.4 (pi0.5),900 / 900,47.4,900,True,True
+Mem4Act,RMBench,61,"10.4 (pi0.5, copied)",900 / 900,50.6,900,True,True
+AGM,Real robot,91,24 (pi0.5),100 / 100,67.0,100,True,True
+ActMem-VLA,Real robot,63.75,35 (pi0.5),80 / 80,28.7,80,True,True
+BATON,Real robot,47.5,10 (GPT-5.6-sol (VLM)),40 / 40,37.5,40,True,True
+Chronos,Real robot,78,7 (pi0.5),200 / 200,71.0,200,True,True
+Divide-and-Remember,Real robot,87.5,7.5 (pi0.5),40 / 40,80.0,40,True,True
+Dual-Stream Memory,Real robot,62.5,15 (pi0.5),120 / 120,47.5,120,True,True
+ECHO,Real robot,70,58.3 (pi0),60 / 60,11.7,60,False,False
+ECoMEM,Real robot,86.1,8.6 (no-memory pi0.5),79 / 58,77.5,58,True,True
+EchoVLA,Real robot,44,33 (pi0.5),120 / 120,11.0,120,False,False
+EvoMem-VLA,Real robot,83.8,5 (pi0.5),80 / 80,78.8,80,True,True
+FM-VLA,Real robot,83.3,27.8 (pi0.5),54 / 54,55.5,54,True,True
+HAMLET,Real robot,76.4,31.9 (pi0),72 / 72,44.5,72,True,True
+HiMEM,Real robot,61,37 (backbone),100 / 100,24.0,100,True,True
+HyMeS,Real robot,57.1,25.7 (pi0.5),35 / 35,31.4,35,True,True
+IMPRINT,Real robot,75.6,25.6 (pi0),72 / 72,50.0,72,True,True
+KEMO,Real robot,51.4,27.8 (pi0.5),72 / 72,23.6,72,True,True
+KeyMemVLA,Real robot,47.5,2.5 (pi0.5),40 / 40,45.0,40,True,True
+LoopVLA,Real robot,65,35 (pi0.5),60 / 60,30.0,60,True,True
+M2AdaptVLA,Real robot,82.71,44.79 (ForceVLA),170 / 170,37.9,170,True,True
+MAP-VLA,Real robot,48.3,23.3 (pi0),60 / 60,25.0,60,True,True
+MXI-MemICL,Real robot,69,60 (pi0.5),100 / 100,9.0,100,False,False
+Mem4Act,Real robot,81.5,28 (pi0.5),200 / 200,53.5,200,True,True
+MemoryVLA,Real robot,85,76 (CogACT),100 / 100,9.0,100,False,False
+MomentMem,Real robot,51.7,23.3 (pi0.5),60 / 60,28.4,60,True,True
+NativeMEM,Real robot,98.7,34.7 (pi0.5+RTC),150 / 150,64.0,150,True,True
+PonderPounce,Real robot,60.98,23.99 (pi0.5),59 / 59,37.0,59,True,True
+ProRet-VLA,Real robot,65.85,53.3 (pi0.5),120 / 120,12.6,120,False,True
+ReMem-VLA,Real robot,82.5,11 (pi0.5),200 / 200,71.5,200,True,True
+STVLA,Real robot,76.7,36.1 (Spatial Forcing),100 / 100,40.6,100,True,True
+SkillMemo,Real robot,81,73.5 (Diffusion Policy),200 / 200,7.5,200,False,False
+StateMem,Real robot,65,44 (pi0.5),120 / 120,21.0,120,True,True
+TFP,Real robot,82.5,27.5 (pi0.5),40 / 40,55.0,40,True,True
+UniMem,Real robot,80,5 (No Memory (vanilla pi0.5)),60 / 60,75.0,60,True,True
+WholeBodyMem,Real robot,88.3,36.7 (Psi0),60 / 60,51.6,60,True,True
+SERA,Real robot,85.4,8.3 (pi0.5),48 / 48,77.1,48,True,True
+KC-VLA,Real robot,48.75,6.3 (GR00T-N1.5),80 / 80,42.4,80,True,True
+MemBodied,Real robot,26.67,3.33 (pi0-Stateless),60 / 60,23.3,60,True,True
+MindExplore,Real robot,90.42,30 (RDT),240 / 240,60.4,240,True,True
+τ0-VLA,Real robot,45,27.5 (τ0-VLA direct execution),40 / 40,17.5,40,False,False
+HAMLET,RoboCasa,66.4,64.1 (GR00T N1.5),1200 / 1200,2.3,1200,False,False
+ProactiveVLA,RoboCasa,41.3,"40.6 (GR00T N1.5, copied)",80 / 480,0.7,80,False,False
+Goal2Skill,RoboMME,51.5,17.8 (pi0.5),800 / 800,33.7,800,True,True
+ActMem,RoboMemArena,71.1,"21.5 (pi0.5, copied)",1326 / 1326,49.6,1326,True,True
+HyMeS,RoboMemArena,60.1,41.3 (pi0.5),160 / 160,18.8,160,True,True
+Chronos,RoboTwin 2.0,70,"59.5 (DP3, copied)",800 / 800,10.5,800,True,True
+MXI-MemICL,RoboTwin 2.0,51.9,37.5 (pi0.5 (reproduced)),1000 / 1000,14.4,1000,True,True
+OptimusVLA,RoboTwin 2.0,30,24 (pi0.5 (reproduced)),1600 / 1600,6.0,1600,True,True
+STVLA,SimplerEnv,74,66.7 (pi0.5),96 / 96,7.3,96,False,False
+Harness VLA,LIBERO-Pro,82.4,"50 (RLinf (frozen pi0.5, direct))",800 / 800,32.4,800,True,True
