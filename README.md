@@ -9,6 +9,7 @@ uv run pytest
 uv run python -m lockon_memory.eval.run          # synthetic dev report
 uv run python scripts/record_clip.py moved --colors red blue
 uv run python -m lockon_memory.eval.clips        # report on your own clips
+uv run python -m lockon_memory.eval.experiments  # experiments to reports/lockon_*.csv
 ```
 
 - Plan: `PLAN.md`; har phase: `docs/phase_*.md`

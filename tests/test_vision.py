@@ -163,7 +163,8 @@ def test_memory_events_from_pictures():
 def test_recorded_clip_becomes_an_episode_and_a_report(tmp_path, monkeypatch):
     """Runs the real recorder with a rendered camera and a fake clock."""
     now = [0.0]
-    fixed = SimpleNamespace(sample=lambda places, k: ["left", "right", "center"])
+    fixed = SimpleNamespace(sample=lambda places, k: ["left", "right", "center"],
+                            choice=lambda pairs: pairs[0])  # A is the one that moves
     monkeypatch.setattr(clips, "plan", lambda scenario, real=clips.plan: real(scenario, fixed))
 
     def read():
@@ -370,7 +371,9 @@ def test_recorded_positions_vary_and_answers_follow_them():
         meta = {"colors": {"obj1": "red", "obj2": "blue"},
                 "steps": [[t, who, place] for t, _, who, place in steps if who]}
         _, questions = clips.questions_for(meta)
-        assert {"type": "order", "ask": {"entity": "obj1"}, "answer": [left, last]} in questions
+        mover = steps[-1][2]
+        first = left if mover == "obj1" else right
+        assert {"type": "order", "ask": {"entity": mover}, "answer": [first, last]} in questions
         for t, text, who, place in steps:
             if place:
                 assert place.upper() in text  # the person is told what will be scored

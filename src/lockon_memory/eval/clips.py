@@ -29,15 +29,16 @@ def plan(scenario, rng=random):
     """(time, instruction, object, place). Places are drawn for every clip, so the right
     answers cannot be guessed from the script."""
     a, b, c = rng.sample(("left", "center", "right"), 3)
+    mover, letter = rng.choice((("obj1", "A"), ("obj2", "B")))
     steps = [(0, "Table KHALI rakhein, haath bahar", None, None),
              (4, f"Cheez A ko {a.upper()} hisse mein rakhein, haath hatayein", "obj1", a),
              (12, f"Cheez B ko {b.upper()} hisse mein rakhein, haath hatayein", "obj2", b)]
     if scenario in ("moved", "twins"):
-        steps.append((22, f"Sirf A ko {c.upper()} mein le jayein", "obj1", c))
+        steps.append((22, f"Sirf {letter} ko {c.upper()} mein le jayein", mover, c))
     if scenario in ("returned", "removed"):
-        steps.append((22, "A ko table se hata dein", "obj1", None))
+        steps.append((22, f"{letter} ko table se hata dein", mover, None))
     if scenario == "returned":
-        steps.append((32, f"A ko {c.upper()} mein wapas rakhein", "obj1", c))
+        steps.append((32, f"{letter} ko {c.upper()} mein wapas rakhein", mover, c))
     return steps
 
 
@@ -151,7 +152,8 @@ def questions_for(meta):
     for who, plan in plans.items():
         ask("location", [p for _, p in plan if p][-1], entity=who)
         ask("presence", "present" if plan[-1][1] else "absent", entity=who)
-    ask("order", [p for _, p in plans["obj1"] if p], entity="obj1")
+    for who, plan in plans.items():  # both, so the question does not give away which one moved
+        ask("order", [p for _, p in plan if p], entity=who)
     color = meta["colors"]["obj1"]
     ask("count", sum(meta["colors"][who] == color and plan[-1][1] is not None
                      for who, plan in plans.items()), color=color)

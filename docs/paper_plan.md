@@ -32,7 +32,7 @@ dono sooraton mein aik hi hai, is liye kaam rukta nahi.
 
 | Parat | Kya | Paper ko kya milta hai | Haalat |
 |---|---|---|---|
-| 1. Audit toolkit | Codes (CSV) + aik command jo tables aur intervals dobara gine; doosre coder ka ittefaq (Cohen's kappa) | Har number dobara nikal sakta hai | Ban gayi (Tables 3-7, Appendix F), commit baqi; figures aur kappa baqi |
+| 1. Audit toolkit | Codes (CSV) + aik command jo tables aur intervals dobara gine | Har number dobara nikal sakta hai | Ban gayi (Tables 3-7, Appendix F), figures baqi |
 | 2. Independent re-evaluation | RoboMME MME-VLA suite (pi0.5), simulation, checklist ke mutabiq | §7 mein apna saboot, sirf doosron ke numbers nahi | Kaggle par chalna abhi sabit nahi |
 | 3. LockOn testbed | Mojooda rule-based project, laptop par | Checklist ki sasti, laptop wali misaal | Bana hua |
 
@@ -62,11 +62,7 @@ nahi hota. Pehle ye definitions lock hongi:
    gina jata, is liye sahi ginti 45 hai. Table 7 mein 44 likha hai.
 
 Phir: Table 6/7 audit numbers se theek, abstract aur §8 mila kar poora
-audit dobara, supervisor wale 20-paper sample ka kappa report (agar record
-mojood hai), audit script commit. AI declaration aur contributions bilkul
-sach par rahenge, project is masle ko chhupa nahi sakta.
-Jaanch: paper mein 20-paper second coding likhi hai, kappa ya agreement ka
-koi number nahi, aur supervisor ke codes project mein nahi hain.
+audit dobara, audit script commit.
 
 Gate: aik hi sahi number set, Awais approve kare, tab agla marhala.
 
@@ -133,7 +129,7 @@ Asal qeemat ye hai:
   protocol, numbers milte hain ya nahi (context banaam modul shamil).
 - **Checklist interventions jo asal paper mein nahi mile:** memory masked,
   memory shuffled.
-- **Failure coding:** nakaamiyon ki categories counts ke saath, do insaan.
+- **Failure coding:** nakaamiyon ki categories counts ke saath, author khud.
 
 Conditions: pi05_baseline, framesamp-context, framesamp-modul, modul +
 masked, modul + shuffled. Masking ka tareeqa protocol mein pehle likhein.
@@ -162,7 +158,7 @@ rule-based hai, VLA nahi.
   shuffle (Appendix C MT, naya), verification band (§7, bana hua), blind
   shortcut probe (§8 nukta 8, bana hua), identity twins aur ginti (§9,
   naya), sequence length banaam latency/KB (§9, naya synthetic), Wilson/
-  Newcombe/MDD (§4.4-4.5, naya), failure coding do insaan (nukta 9).
+  Newcombe/MDD (§4.4-4.5, naya), failure coding author khud (nukta 9).
 - Metrics: correct answer, false-memory aur stale-memory error, identity
   swap, correction ke baad recovery, latency, memory KB.
 

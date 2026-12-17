@@ -2,7 +2,7 @@
 
 import pytest
 
-from lockon_memory import audit, kappa
+from lockon_memory import audit
 
 
 def test_intervals_match_values_printed_in_the_review():
@@ -16,18 +16,3 @@ def test_intervals_match_values_printed_in_the_review():
 def test_table_reader_skips_the_rule_and_stops_at_the_end():
     text = "**Table 9.** x\n\n| **a** | b |\n| --- | --- |\n| 1 | 2 |\n\ntext\n| 3 | 4 |\n"
     assert audit.table(text, "**Table 9.**") == [["a", "b"], ["1", "2"]]
-
-
-def test_kappa_against_values_worked_by_hand():
-    assert kappa.kappa("YYNN", "YYNN") == (1, 1)
-    assert kappa.kappa("YYNN", "YNYN") == (0.5, 0)
-    assert kappa.kappa("YY", "YY") == (1, None)
-
-
-def test_kappa_compares_only_filled_cells_and_rejects_unknown_methods():
-    codes = {"A": dict.fromkeys(kappa.ITEMS, "Y"), "B": dict.fromkeys(kappa.ITEMS, "N")}
-    results, differ = kappa.compare(codes, [{"method": "A", "C3": "Y"}, {"method": "B", "C3": "Y", "C5": ""}])
-    assert list(results) == ["C3"] and results["C3"][0] == 2
-    assert differ == [("B", "C3", "Y", "N")]
-    with pytest.raises(ValueError):
-        kappa.compare(codes, [{"method": "Z"}])

@@ -79,7 +79,7 @@ farq ko ehtiyat se parhna hai.
   report mein.
 - Latency: server `infer_time_ms` deta hai, magar eval script use save nahi karti. Client mein logging
   freeze se pehle add karni hai.
-- Failure coding: nakaam videos par do insaan alag alag, categories pehle se likhi hui, agreement report.
+- Failure coding: nakaam videos par author khud, categories pehle se likhi hui.
 
 ## Rukne ki shartein
 

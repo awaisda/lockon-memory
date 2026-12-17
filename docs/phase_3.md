@@ -97,6 +97,8 @@ Nayi nakaamiyan:
 ### Shortcut jaanch ke baad (17 Dec 2026)
 Upar ke recorded numbers ko saboot na samjhein: clips dekhe baghair andaza bhi 52/56 laata hai. Tafseel `docs/reporting_checklist.md`.
 
+17 Dec ke baad: recorder hilne wali cheez bhi qurandazi se chunta hai aur "tarteeb" dono cheezon ki poochi jati hai, is liye `reports/clips.md` ke sawal upar wali ginti se zyada hain.
+
 ## Hadein
 - Q1 mein sirf memory ka gate band hota hai; lock aur saakin wali shart adapter mein dono taraf chalu rehti hai. Is liye farq kam nazar aa sakta hai.
 - Pehchaan sirf ek run tak: program band ho to `obj1` ki pehchaan bhool jati hai.
