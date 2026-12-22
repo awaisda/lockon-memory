@@ -1,0 +1,11 @@
+camera moved mid-recording: returned ~15 s (up to 199 px), removed ~10 s (41 px). Kept, not deleted.
+
+2026-12-22 (frames dekh kar; wajah hidayat par amal na hona, nateeja nahi)
+removed_p1_041026: B ko LEFT kehna tha, RIGHT par rakhi.
+returned_p1_040837: A RIGHT ki jagah LEFT, B LEFT ki jagah RIGHT; aakhir mein A wapas nahi aayi, B hili.
+returned_p1_040931: B LEFT ki jagah RIGHT; A RIGHT ki jagah LEFT par wapas.
+twins_p1_041536: doosri cheez aik jaisi nahi (chhoti, leti hui), dono neeche se tasveer se bahar.
+moved_p1_040632: theek thi, magar protocol freeze se pehle ki (ginti mein nahi).
+moved_p1_042204: A RIGHT aur B LEFT kehna tha, ulti rakhi gayin (abhi data/clips mein).
+returned_p1_043833: A ko wapas rakhna tha; B hili, A wapas nahi aayi (abhi data/clips mein).
+twins_p1_043430: dono cheezein aik jaisi nahi (spray botal aur dabbi) (abhi data/clips mein).
