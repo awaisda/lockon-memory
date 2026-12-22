@@ -17,7 +17,7 @@ Numbers: `reports/dev.md`, `reports/clips.md`, `reports/lockon_*.csv`, 17 Dec 20
 | 7 | Latency, memory, training cost | poora | ms/observation, ms/question, KB, adapter ms/frame. Training cost: sifar. Laptop: i5-5200U, 7.7 GB RAM, bina GPU |
 | 8 | Shortcut ki jaanch | poora, aur **masla mila** | Neeche "Shortcut" |
 | 9 | Nakaamiyan ginti ke saath, coders | juzvi | Neeche "Nakaamiyan". Qism bandi ki author ki jaanch abhi baqi |
-| 10 | Code aur evaluation scripts release | juzvi | Private GitHub repo; clips private hain aur release nahi hongi; licence abhi nahi chuna |
+| 10 | Code aur evaluation scripts release | juzvi | Private GitHub repo; clips sirf private repo mein hain, public release nahi hongi; licence abhi nahi chuna |
 
 ## Protocol
 

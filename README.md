@@ -14,4 +14,4 @@ uv run python -m lockon_memory.eval.experiments  # experiments to reports/lockon
 
 - Plan: `PLAN.md`; har phase: `docs/phase_*.md`
 - Daawe aur un ki hadein: `docs/reporting_checklist.md` (pehle ye parhein)
-- `data/` (video) git mein nahi jata.
+- `data/clips/` ki gini jane wali clips private repo mein hain (`git add -f`). Repo public karne se pehle inhein history samet hatayein.

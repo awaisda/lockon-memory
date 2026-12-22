@@ -41,4 +41,4 @@ Recorder khud naam deta hai, haath se na badlein:
 
 `data/clips/<scenario>_<tag>_<YYYYMMDD-HHMMSS>.mp4` aur usi naam ki `.json` (sahi jawab ki script).
 
-Misal: `moved_p1_20261220-101500.mp4`. Clips git mein nahi jatin.
+Misal: `moved_p1_20261220-101500.mp4`. Gini jane wali clips sirf private repo mein jati hain (`git add -f`).

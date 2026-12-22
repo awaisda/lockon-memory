@@ -24,6 +24,9 @@ def show_text(frame, text):
     height, width = view.shape[:2]
     for x in (width // 3, 2 * width // 3):  # LEFT | CENTER | RIGHT
         cv2.line(view, (x, 0), (x, height), (200, 200, 200), 1)
+    for i, name in enumerate(("LEFT", "CENTER", "RIGHT")):  # on screen only, never saved
+        cv2.putText(view, name, (i * width // 3 + 20, height - 20),
+                    cv2.FONT_HERSHEY_SIMPLEX, 1.0, (0, 255, 255), 2)
     cv2.rectangle(view, (0, 0), (width, 40), (0, 0, 0), -1)
     cv2.putText(view, text, (8, 26),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 255, 255), 1)
@@ -68,8 +71,13 @@ def main():
             raise SystemExit(f"camera {args.camera} did not open")
         if not preview(camera):
             raise KeyboardInterrupt
+        def guide(frame, instruction, seconds_left):  # name the colour next to A and B
+            for letter, colour in zip("AB", args.colors):
+                instruction = instruction.replace(f"{letter} ko", f"{letter} ({colour}) ko")
+            return show(frame, instruction, seconds_left)
+
         path = clips.record(camera.read, folder, args.scenario, args.colors,
-                            tag=args.tag, show=show)
+                            tag=args.tag, show=guide)
         print(f"Saved: {path}")
     except KeyboardInterrupt:
         print("Cancelled; nothing saved.")
