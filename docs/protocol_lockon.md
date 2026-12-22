@@ -1,8 +1,16 @@
 # LockOn testbed: system aur protocol
 
-**DRAFT, freeze nahi hua.** Ye code aur mojooda 7 clips dekhne ke **baad** likha gaya, is liye un clips aur
-synthetic dev ke numbers development nataij hain, saboot nahi. Freeze (git tag) us waqt jab author kahe;
-us ke baad record hone wali clips hi protocol ke mutabiq hongi.
+**FROZEN: 22 Dec 2026, git tag `lockon-protocol-v1`.** Ye code aur 17 Dec tak ki 7 clips dekhne ke **baad**
+likha gaya, is liye un clips aur synthetic dev ke numbers development nataij hain, saboot nahi.
+
+## Protocol clips (`--tag p1`, freeze ke baad record)
+
+- `moved`, `returned`, `removed`, `twins`: har aik 10, kul 40.
+- Clip sirf tab hataein jab recording hidayat ke mutabiq na ho (cheez ghalat jagah, ghalat cheez hili, `twins`
+  aik jaisi nahi, cheez tasveer se bahar). Ye frames aur script dekh kar tay hota hai, memory ke jawab se nahi.
+- Har hatayi gayi clip aur wajah `data/clips/rejected/WHY.txt` mein, aur ginti nataij ke saath likhi jayegi.
+- 22 Dec ko freeze se pehle ki koshishein (`practice` aur pehli `p1` clips) ginti mein nahi.
+- Freeze ke baad adapter, memory core aur sawal nahi badlenge; badlein to naya tag aur nayi clips.
 
 ## System, review ki zuban mein (section 5)
 
