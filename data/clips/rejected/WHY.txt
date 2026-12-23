@@ -9,3 +9,4 @@ moved_p1_040632: theek thi, magar protocol freeze se pehle ki (ginti mein nahi).
 moved_p1_042204: A RIGHT aur B LEFT kehna tha, ulti rakhi gayin (abhi data/clips mein).
 returned_p1_043833: A ko wapas rakhna tha; B hili, A wapas nahi aayi (abhi data/clips mein).
 twins_p1_043430: dono cheezein aik jaisi nahi (spray botal aur dabbi) (abhi data/clips mein).
+moved_p1_20261223-032732: sirf B hilani thi; 24-28s par A left le jayi gayi, phir center wapas, us ke baad B hili (abhi data/clips mein).
