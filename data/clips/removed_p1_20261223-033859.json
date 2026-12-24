@@ -1,0 +1,25 @@
+{
+ "scenario": "removed",
+ "tag": "p1",
+ "colors": {
+  "obj1": "red",
+  "obj2": "blue"
+ },
+ "steps": [
+  [
+   4,
+   "obj1",
+   "right"
+  ],
+  [
+   12,
+   "obj2",
+   "center"
+  ],
+  [
+   22,
+   "obj2",
+   null
+  ]
+ ]
+}
